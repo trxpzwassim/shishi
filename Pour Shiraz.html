@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Shiraz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#2a0a45;--bg2:#6a1b9a;--bg3:#c43fd8;
+  --ink:#fff;--soft:#f6d8ff;--card:rgba(255,255,255,.12);--line:rgba(255,255,255,.28);--pop:#ffd0f7;--btn:#fff;--btnink:#3b0764;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3}}
+:root[data-theme="dark"]{--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:hidden;line-height:1.55}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,150,255,.35),transparent 65%);transform:translate(-50%,-50%);left:50%;top:40%}
+section{position:relative;z-index:1;min-height:100vh;padding:12vh 7vw;display:flex;flex-direction:column;justify-content:center;max-width:980px;margin:0 auto}
+h1{font-size:clamp(2.6rem,10vw,6.5rem);line-height:.95;margin:0 0 .4em;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 .6em;font-weight:800;letter-spacing:-.02em}
+p{max-width:60ch;font-size:1.1rem;color:var(--soft)}
+.note{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--pop);margin-top:1rem}
+.cur{display:inline-block;width:.07em;background:var(--pop);margin-left:.05em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.hint{position:absolute;bottom:5vh;left:7vw;font-family:'Caveat',cursive;font-size:1.5rem;color:var(--pop);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;padding:.65rem 1.1rem;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s}
+.chip:hover,.chip:focus-visible{transform:scale(1.08) rotate(-2deg);background:rgba(255,255,255,.25);outline:2px solid var(--pop)}
+.chip.on{background:var(--btn);color:var(--btnink)}
+#says{min-height:3.2em;font-family:'Caveat',cursive;font-size:1.8rem;color:var(--pop)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+@media(max-width:620px){.duo{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);background:var(--card);border-radius:28px 6px 28px 6px;padding:1.4rem;cursor:pointer;transition:transform .3s}
+.side:nth-child(2){border-radius:6px 28px 6px 28px}
+.side:hover{transform:translateY(-4px)}
+.side h3{margin:0 0 .3rem;font-size:1.4rem}
+.side p{margin:0;font-size:1rem}
+.meter{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem}
+.ring{--v:0;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pop) calc(var(--v)*1%),rgba(255,255,255,.15) 0);transition:--v 1s}
+.ring b{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:2.6rem}
+.btn{font:inherit;font-weight:700;font-size:1.15rem;border:0;border-radius:999px;padding:.9rem 1.8rem;background:var(--btn);color:var(--btnink);cursor:pointer;transition:transform .2s}
+.btn:hover,.btn:focus-visible{transform:scale(1.06);outline:3px solid var(--pop)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#baby{font-size:1.5rem;min-height:2.6em;margin-top:1.2rem;font-weight:700}
+.letter{border-left:3px solid var(--pop);padding-left:1.4rem;margin:1rem 0}
+.letter p{color:var(--ink)}
+#fin{text-align:center;align-items:center}
+#fin p{text-align:center}
+.row{display:flex;gap:1.2rem;justify-content:center;min-height:90px;align-items:center;flex-wrap:wrap}
+#no{transition:left .25s,top .25s}
+#yes.big{font-size:1.6rem}
+#win{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--pop);min-height:2.4em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div id="glow"></div>
+
+<section id="top">
+  <h1><span id="t"></span><span class="cur">&nbsp;</span></h1>
+  <p>J’ai fait une présentation. Puis je me suis dit : une présentation, c’est trop court pour toi. Alors voilà un site. Fais défiler, touche tout, et fais bouger le curseur.</p>
+  <div class="note">de la part de Wassim</div>
+  <div class="hint">scroll ↓</div>
+</section>
+
+<section>
+  <h2>Deux versions de moi</h2>
+  <p>Il faut toujours un équilibre. Touche une carte.</p>
+  <div class="duo">
+    <div class="side" tabindex="0" role="button" data-s="Le côté « nik brk » : je suis drôle, je dis n’importe quoi, et tu ris quand même.">
+      <h3>Le côté nik brk</h3><p>touche-moi</p></div>
+    <div class="side" tabindex="0" role="button" data-s="Le côté « mzyr » : sérieux, calme, et je prends soin de toi. Aussi des abdos. Tu cherches quoi slp.">
+      <h3>Le côté mzyr</h3><p>touche-moi</p></div>
+  </div>
+  <div class="note" id="sd">Les deux t’écoutent. Toi, tu parles trop, moi je t’écoute.</div>
+</section>
+
+<section>
+  <h2>Shiraz, en vrai</h2>
+  <p>Intelligente, magnifique, drôle, sensible. Je crois en toi, je crois que tu as un bon fond, et j’ai la vision. Touche ce que tu veux, je te dis pourquoi.</p>
+  <div class="chips" id="chips"></div>
+  <div id="says">…</div>
+</section>
+
+<section>
+  <h2>Statistiques pour que ça marche</h2>
+  <p>Deux scénarios. Le premier est hypothétique.</p>
+  <div class="meter">
+    <div class="ring" id="ring"><b id="pc">0%</b></div>
+    <div>
+      <button class="btn ghost" id="a">Pour que ça ne marche pas</button><br><br>
+      <button class="btn" id="b">Pour que ça marche</button>
+      <div class="note" id="mt">Choisis.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Statistiques pour notre progéniture</h2>
+  <p>On a tous les deux un physique incroyable. Fille ou garçon, ils gagnent des points. Lance le test.</p>
+  <div><button class="btn" id="dna">Lancer le test</button></div>
+  <div id="baby"></div>
+</section>
+
+<section>
+  <h2>Ce que je veux te dire</h2>
+  <div class="letter">
+    <p>Shiraz, je n’ai aucune intention de jouer avec tes sentiments. Pour être honnête, tu mérites mieux que moi, et tu es une personne incroyable. C’est pour ça que je veux te donner tout l’amour et toute l’attention que tu mérites.</p>
+    <p>Tu as eu un ex toxique. Tes trust issues, je m’en occupe. Tes blessures aussi. Tu mérites d’être aimée, vraiment, et je ne gâcherai pas la chance que tu m’as donnée.</p>
+    <p>Et dès la première fois, avec toi, je me suis senti chez moi. Voilà pourquoi j’étais si à l’aise.</p>
+  </div>
+</section>
+
+<section id="fin">
+  <h2>Alors, Shiraz ?</h2>
+  <p>J’ai fait les 10 pages comme promis. Maintenant il faut répondre.</p>
+  <div class="row" id="row">
+    <button class="btn" id="yes">Oui 💜</button>
+    <button class="btn ghost" id="no">Non</button>
+  </div>
+  <div id="win"></div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // typed title
+  var txt="Shiraz, c’est pour toi.",i=0,t=$("t");
+  (function type(){t.textContent=txt.slice(0,i++);if(i<=txt.length)setTimeout(type,90)})();
+
+  // canvas hearts + cursor glow
+  var c=$("fx"),x=c.getContext("2d"),W,H,hs=[],mx=0,my=0;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+  size();addEventListener("resize",size);
+  function heart(px,py,s,a){x.save();x.translate(px,py);x.scale(s,s);x.globalAlpha=a;x.fillStyle="#ffd0f7";
+    x.beginPath();x.moveTo(0,.3);x.bezierCurveTo(-1,-.5,-.6,-1,0,-.5);x.bezierCurveTo(.6,-1,1,-.5,0,.3);x.fill();x.restore()}
+  function spawn(px,py,burst){hs.push({x:px,y:py,vx:burst?(Math.random()-.5)*6:(Math.random()-.5)*.4,vy:burst?-Math.random()*6-2:-Math.random()*.8-.3,s:burst?8+Math.random()*14:6+Math.random()*10,a:.7,g:burst?.12:0})}
+  for(var k=0;k<22;k++)spawn(Math.random()*innerWidth,Math.random()*innerHeight);
+  (function loop(){x.clearRect(0,0,W,H);
+    hs.forEach(function(h){h.x+=h.vx;h.y+=h.vy;h.vy+=h.g;h.a-=h.g?.006:.0006;heart(h.x,h.y,h.s,Math.max(h.a,0))});
+    hs=hs.filter(function(h){return h.a>0&&h.y<H+40&&h.y>-40});
+    if(hs.length<22&&Math.random()<.05)spawn(Math.random()*W,H+20);
+    requestAnimationFrame(loop)})();
+  addEventListener("pointermove",function(e){var g=$("glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";
+    if(Math.random()<.12)spawn(e.clientX,e.clientY)});
+  addEventListener("pointerdown",function(e){for(var k=0;k<6;k++)spawn(e.clientX,e.clientY,true)});
+
+  // two sides
+  document.querySelectorAll(".side").forEach(function(s){
+    function go(){$("sd").textContent=s.dataset.s}
+    s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+
+  // chips
+  var it={"belle":"Je le dis sans détour.","drôle":"Tu me fais rire sans essayer.","intelligente":"Tu comprends tout avant la fin de ma phrase.","cultivée":"Je t’écoute et j’apprends.","bon délire":"On part dans n’importe quoi ensemble.","gamine":"Ta partie que je préfère.","magnifique":"Vraiment, regarde-toi.","hypnotisante":"Je perds le fil quand tu me regardes.","belle et bonne":"Belle dehors, bonne dedans.","tu prends soin de moi":"Tu t’occupes de moi, et je ne l’oublie pas.","chez moi":"Dès la première rencontre, je me suis senti à l’aise."};
+  Object.keys(it).forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=k;
+    b.onclick=function(){document.querySelectorAll(".chip").forEach(function(o){o.classList.remove("on")});b.classList.add("on");$("says").textContent=it[k];
+      var r=b.getBoundingClientRect();for(var n=0;n<8;n++)spawn(r.left+r.width/2,r.top,true)};
+    $("chips").appendChild(b)});
+
+  // meter
+  function anim(to,msg){var r=$("ring"),from=parseFloat(r.dataset.v||0),st=performance.now();r.dataset.v=to;
+    (function f(n){var p=Math.min((n-st)/900,1),v=from+(to-from)*p;r.style.setProperty("--v",v);$("pc").textContent=Math.round(v)+"%";
+      if(p<1)requestAnimationFrame(f);else{$("mt").textContent=msg;if(to===100)for(var k=0;k<20;k++)spawn(innerWidth/2,innerHeight/2,true)}})(st)}
+  $("a").onclick=function(){anim(0,"0 % : même en forçant le destin, il n’y a pas d’excuse.")};
+  $("b").onclick=function(){anim(100,"100 % : je suis drôle, tu l’es encore plus, et je prends soin de toi.")};
+
+  // babies
+  var o=["Elle a ton regard. Il est dangereux.","Il a mes abdos. Elle a ton sourire.","Elle parle trop. Il écoute. Équilibre parfait.","Physique incroyable, que ce soit la fille ou le garçon.","Elle est drôle, sensible, et gagne des points.","Il fait « nik brk » le matin et « mzyr » le soir."];
+  $("dna").onclick=function(){var n=0,b=$("baby"),iv=setInterval(function(){b.textContent="🧬 "+"ACGT"[Math.floor(Math.random()*4)].repeat(1)+Math.random().toString(36).slice(2,8).toUpperCase();
+    if(++n>12){clearInterval(iv);b.textContent=o[Math.floor(Math.random()*o.length)]+" ✔ 100 % validé"}},70)};
+
+  // yes / no
+  var no=$("no"),yes=$("yes"),dodge=0;
+  function flee(e){if(e&&e.cancelable)e.preventDefault();dodge++;
+    no.style.position="fixed";var r=no.getBoundingClientRect(),w=r.width||80,h=r.height||48;
+    no.style.left=Math.max(10,Math.random()*(innerWidth-w-20))+"px";no.style.top=Math.max(10,Math.random()*(innerHeight-h-20))+"px";
+    yes.classList.add("big");yes.style.transform="scale("+Math.min(1+dodge*.08,1.8)+")";
+    if(dodge===6)no.textContent="Sérieux ?";if(dodge===12)no.textContent="Allez…"}
+  no.addEventListener("pointerenter",flee);no.addEventListener("pointerdown",flee);no.addEventListener("click",flee);
+  yes.onclick=function(){$("win").innerHTML="Tu ne peux plus dire au revoir. 💜<br>Je t’aime, Shiraz.";no.style.display="none";
+    var n=0,iv=setInterval(function(){for(var k=0;k<5;k++)spawn(Math.random()*innerWidth,innerHeight,true);if(++n>30)clearInterval(iv)},100)};
+})();
+</script>
+</body>
+</html>
