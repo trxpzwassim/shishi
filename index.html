@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg1:#2a0a45;--bg2:#6a1b9a;--bg3:#c43fd8;
+  --bg1:#2a0a45;--bg2:#6a1b9a;--bg3:#c43fd8;--bl:#0a2a7a;--bl2:#2f5fe0;--bm:#7b46c8;--ro2:#e04fa8;--ro:#ff8cc4;
   --ink:#fff;--soft:#f6d8ff;--card:rgba(255,255,255,.12);--line:rgba(255,255,255,.28);--pop:#ffd0f7;--btn:#fff;--btnink:#3b0764;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3}}
-:root[data-theme="dark"]{--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3;--bl:#041440;--bl2:#1d3c9e;--bm:#512d8a;--ro2:#a8317e;--ro:#d0689c}}
+:root[data-theme="dark"]{--bg1:#16042a;--bg2:#46127a;--bg3:#8e2aa3;--bl:#041440;--bl2:#1d3c9e;--bm:#512d8a;--ro2:#a8317e;--ro:#d0689c}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:hidden;line-height:1.55}
+body{margin:0;color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;background:linear-gradient(90deg,var(--bl) 0%,var(--bl2) 20%,var(--bm) 50%,var(--ro2) 80%,var(--ro) 100%);background-attachment:fixed;overflow-x:hidden;line-height:1.55}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,150,255,.35),transparent 65%);transform:translate(-50%,-50%);left:50%;top:40%}
 section{position:relative;z-index:1;min-height:100vh;padding:12vh 7vw;display:flex;flex-direction:column;justify-content:center;max-width:980px;margin:0 auto}
@@ -63,6 +63,23 @@ p{max-width:60ch;font-size:1.1rem;color:var(--soft)}
 #lb.open{display:grid}
 #lb img{max-width:100%;max-height:82vh;border-radius:8px}
 #lb span{position:absolute;bottom:4vh;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--pop)}
+.tab{position:fixed;z-index:40;top:50%;transform:translateY(-50%);font:inherit;font-weight:700;border:0;cursor:pointer;padding:1rem .6rem;writing-mode:vertical-rl;transition:padding .2s}
+.tab:hover,.tab:focus-visible{padding:1rem 1rem;outline:3px solid var(--pop)}
+.tab[data-k=bl]{left:0;background:#cfe0ff;color:#0a2a7a;border-radius:0 14px 14px 0}
+.tab[data-k=ro]{right:0;background:#ffd6ea;color:#8a1458;border-radius:14px 0 0 14px}
+@media(max-width:620px){.tab{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:none;writing-mode:horizontal-tb;padding:.7rem 1rem;border-radius:999px!important}.tab[data-k=bl]{left:12px}.tab[data-k=ro]{right:12px}}
+.nm{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(10,0,30,.65);padding:5vw}
+.nm.open{display:grid}
+.paper{position:relative;width:min(92vw,440px);padding:1.4rem 1.4rem 3.4rem;border-radius:6px;color:#2b1b3d;background:repeating-linear-gradient(#fffdf6 0 1.7rem,#cfd8ee 1.7rem 1.75rem);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.nm.bl .paper{background:repeating-linear-gradient(#eef4ff 0 1.7rem,#a9c1f5 1.7rem 1.75rem);color:#0a2a7a}
+.nm.ro .paper{background:repeating-linear-gradient(#fff0f7 0 1.7rem,#f3b3d3 1.7rem 1.75rem);color:#8a1458}
+.paper h3{margin:0 0 .6rem;font-family:'Caveat',cursive;font-size:2rem}
+.paper input{font:inherit;padding:.6rem .9rem;border-radius:999px;border:1px solid currentColor;background:#fff;color:inherit;margin-right:.4rem;max-width:55%}
+.paper textarea{width:100%;min-height:230px;border:0;background:transparent;resize:vertical;font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.7rem;color:inherit;outline:none}
+.acts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}.acts .btn{font-size:.95rem;padding:.5rem 1rem;background:#fff;color:inherit;border:1px solid currentColor}.acts #ok{font-size:.95rem}
+.hintp{font-family:'Caveat',cursive;font-size:1.3rem;margin-top:.7rem;opacity:.8}
+#er{color:#b00020;margin-top:.4rem}
+.paper .x{position:absolute;right:1rem;bottom:1rem;font:inherit;border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -147,6 +164,8 @@ p{max-width:60ch;font-size:1.1rem;color:var(--soft)}
   <div id="win"></div>
 </section>
 
+<button class="tab" data-k="bl">📓 Bloc-notes de Wassim</button>
+<button class="tab" data-k="ro">📓 Bloc-notes de Shiraz</button>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -201,6 +220,24 @@ p{max-width:60ch;font-size:1.1rem;color:var(--soft)}
     p.addEventListener("click",o);p.addEventListener("keydown",function(e){if(e.key==="Enter"){o()}})});
   lb.onclick=function(){lb.classList.remove("open")};
   addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("open")});
+
+  // bloc-notes
+  var N={bl:{pw:'wassim',t:'Bloc-notes de Wassim',h:'Indice : celui qui a fait ce site.',d:'Si tu lis ça, tu as trouvé le mot de passe. Bravo.\n\nÉcris ici ce que tu veux, c’est notre coin à nous.'},ro:{pw:'shiraz',t:'Bloc-notes de Shiraz',h:'Indice : le prénom de la plus belle.',d:''}};
+  var nm=document.createElement('div');nm.className='nm';document.body.appendChild(nm);
+  function save(k,v){try{localStorage.setItem('note-'+k,v)}catch(e){}}
+  function load(k){try{var v=localStorage.getItem('note-'+k);return v===null?N[k].d:v}catch(e){return N[k].d}}
+  var SB='https://ztkcgcsvyuwtdxiaoadc.supabase.co/rest/v1/notes',KEY='sb_publishable_4Nn5GmhfXq1i6a7vnIM9_Q_PH4Y9k9V',H={apikey:KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},tm={},channel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('shishi-notes'):null;
+  function stat(m){var o=document.getElementById('ok');if(o)o.textContent=m}
+  function pull(k,ta,first){return fetch(SB+'?id=eq.'+k+'&select=body',{headers:H}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(a){if(!a.length){if(first&&ta.value!==null)push(k,ta.value);return}var b=a[0].body==null?'':a[0].body;if(b!==ta.value&&(first||document.activeElement!==ta)){ta.value=b;save(k,b)}stat('Synchronisé ✔')}).catch(function(){stat('Hors ligne : gardé sur cet appareil')})}
+  function push(k,v){clearTimeout(tm[k]);tm[k]=setTimeout(function(){var timestamp=new Date().toISOString(),headers=Object.assign({'Prefer':'resolution=merge-duplicates,return=minimal'},H);fetch(SB,{method:'POST',headers:headers,body:JSON.stringify({id:k,body:v,updated_at:timestamp})}).then(function(r){if(!r.ok)throw r.status;stat('Synchronisé ✔');if(channel)channel.postMessage({k:k,v:v})}).catch(function(){stat('Hors ligne : gardé sur cet appareil')})},700)}
+  function openNote(k){var n=N[k];nm.className='nm open '+k;
+    nm.innerHTML='<div class="paper"><h3>'+n.t+'</h3><div id="nb"><p>🔒 Entre le mot de passe</p><input id="pw" type="password" autocomplete="off" aria-label="mot de passe"><button class="btn" id="go">Ouvrir</button><div class="hintp">'+n.h+'</div><div id="er"></div></div><button class="x" id="cl">fermer</button></div>';
+    var pw=document.getElementById('pw');pw.focus();
+    function tryit(){if(pw.value.trim().toLowerCase()===n.pw){var b=document.getElementById('nb');b.innerHTML='<textarea id="ta" aria-label="note" placeholder="Écris ici…"></textarea><div class="acts"><button class="btn" id="cp">Copier</button> <button class="btn" id="dl">Télécharger</button> <span id="ok"></span></div>';var ta=document.getElementById('ta');ta.value=load(k);ta.oninput=function(){save(k,ta.value);push(k,ta.value)};ta.focus();pull(k,ta,true);var iv=setInterval(function(){if(!nm.classList.contains('open')||!document.body.contains(ta)){clearInterval(iv);return}pull(k,ta,false)},8000);if(channel)channel.onmessage=function(e){if(e.data.k===k&&e.data.v!==ta.value&&document.activeElement!==ta){ta.value=e.data.v;save(k,e.data.v)}};var ok=document.getElementById('ok');function say(m){ok.textContent=m}document.getElementById('cp').onclick=function(){try{navigator.clipboard.writeText(ta.value).then(function(){say('Copié ✔')},function(){ta.select();say('Sélectionné : copie-le à la main')})}catch(e){ta.select();say('Sélectionné : copie-le à la main')}};document.getElementById('dl').onclick=function(){var u=URL.createObjectURL(new Blob([ta.value],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='bloc-notes-'+(k==='bl'?'wassim':'shiraz')+'.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);say('Enregistré ✔')};for(var j=0;j<14;j++)spawn(innerWidth/2,innerHeight/2,true)}else{document.getElementById('er').textContent='Mauvais mot de passe.'}}
+    document.getElementById('go').onclick=tryit;pw.onkeydown=function(e){if(e.key==='Enter')tryit()};
+    document.getElementById('cl').onclick=function(){nm.className='nm'};}
+  nm.addEventListener('click',function(e){if(e.target===nm)nm.className='nm'});
+  document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){openNote(t.dataset.k)}});
 
   // yes / no
   var no=$("no"),yes=$("yes"),dodge=0;
